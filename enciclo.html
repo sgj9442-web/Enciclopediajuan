@@ -1,0 +1,825 @@
+Página con Botones Circulares Azules y Fondo Animado
+
+He modificado el código para cambiar los botones a forma circular con color azul fuerte y agregar una animación al fondo negro. También he añadido información detallada para cada lenguaje de programación.
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Lenguajes - COBAEJ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            animation: breathing 8s infinite ease-in-out;
+        }
+
+        @keyframes breathing {
+            0%, 100% { background-color: #000; }
+            50% { background-color: #0a0a1a; }
+        }
+
+        /* Estrellas de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Header con logo */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-bottom: 2px solid #1e88e5;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+        }
+
+        /* Contenido principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.2rem;
+            color: #1e88e5;
+            text-shadow: 0 0 10px rgba(30, 136, 229, 0.5);
+            font-style: italic;
+        }
+
+        /* Imagen de programación */
+        .programming-image {
+            display: block;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Botón de búsqueda */
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 40px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Grid de botones */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .buttons-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .language-btn {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            border: none;
+            border-radius: 50%; /* Circular */
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 15px;
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+        }
+
+        .language-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .language-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            z-index: 1;
+        }
+
+        .language-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            z-index: 2;
+        }
+
+        .language-name {
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 2;
+            text-align: center;
+        }
+
+        /* Botón del equipo */
+        .team-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px auto 0;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1565c0, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 250px;
+        }
+
+        .team-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Animación de estrellas azules al hacer clic */
+        .click-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .click-star {
+            position: absolute;
+            background: linear-gradient(135deg, #1e88e5, #1565c0);
+            border-radius: 50%;
+            animation: star-explode 0.8s forwards;
+            box-shadow: 0 0 10px #1e88e5;
+        }
+
+        @keyframes star-explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Modal de información */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0d47a1, #1565c0);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+            border: 2px solid #1e88e5;
+            overflow: hidden;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1e88e5;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #bbdefb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: #bbdefb;
+            transform: scale(1.2);
+        }
+
+        .modal-body {
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .language-info {
+            margin-bottom: 20px;
+        }
+
+        .language-info h3 {
+            color: #bbdefb;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .language-info p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .info-title {
+            color: #bbdefb;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Estrellas dentro del modal */
+        .modal-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .modal-star {
+            position: absolute;
+            background: linear-gradient(135deg, #1e88e5, #1565c0);
+            border-radius: 50%;
+            animation: modal-star-twinkle 3s infinite;
+            box-shadow: 0 0 10px #1e88e5;
+        }
+
+        @keyframes modal-star-twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-top: 2px solid #1e88e5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .buttons-row {
+                gap: 15px;
+            }
+            
+            .language-btn {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .language-icon {
+                font-size: 2rem;
+            }
+            
+            .language-name {
+                font-size: 0.8rem;
+            }
+            
+            .programming-image {
+                max-width: 350px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo con estrellas -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Header con logo -->
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <!-- Logo oficial COBAEJ -->
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #1565c0, #0d47a1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1.2rem;">
+                    COBAEJ
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <h2>Conociendo los lenguajes de programación</h2>
+        
+        <!-- Imagen de programación -->
+        <div style="width: 100%; height: 300px; background: linear-gradient(135deg, #0d47a1, #1565c0); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+            <i class="fas fa-code" style="font-size: 5rem; color: #bbdefb;"></i>
+        </div>
+        
+        <button class="search-btn">
+            <i class="fas fa-search"></i>
+            Buscar lenguaje de programación
+        </button>
+        
+        <div class="buttons-container">
+            <!-- Primera fila: 4 botones -->
+            <div class="buttons-row">
+                <button class="language-btn" data-language="html">
+                    <div class="language-icon"><i class="fab fa-html5"></i></div>
+                    <div class="language-name">HTML</div>
+                </button>
+                
+                <button class="language-btn" data-language="swift">
+                    <div class="language-icon"><i class="fab fa-swift"></i></div>
+                    <div class="language-name">SWIFT</div>
+                </button>
+                
+                <button class="language-btn" data-language="python">
+                    <div class="language-icon"><i class="fab fa-python"></i></div>
+                    <div class="language-name">PYTHON</div>
+                </button>
+                
+                <button class="language-btn" data-language="javascript">
+                    <div class="language-icon"><i class="fab fa-js-square"></i></div>
+                    <div class="language-name">JAVASCRIPT</div>
+                </button>
+            </div>
+            
+            <!-- Segunda fila: 4 botones -->
+            <div class="buttons-row">
+                <button class="language-btn" data-language="c">
+                    <div class="language-icon">C</div>
+                    <div class="language-name">C</div>
+                </button>
+                
+                <button class="language-btn" data-language="csharp">
+                    <div class="language-icon">C#</div>
+                    <div class="language-name">C#</div>
+                </button>
+                
+                <button class="language-btn" data-language="css">
+                    <div class="language-icon"><i class="fab fa-css3-alt"></i></div>
+                    <div class="language-name">CSS</div>
+                </button>
+                
+                <button class="language-btn" data-language="ruby">
+                    <div class="language-icon"><i class="fas fa-gem"></i></div>
+                    <div class="language-name">RUBY</div>
+                </button>
+            </div>
+            
+            <!-- Tercera fila: 3 botones -->
+            <div class="buttons-row">
+                <button class="language-btn" data-language="java">
+                    <div class="language-icon"><i class="fab fa-java"></i></div>
+                    <div class="language-name">JAVA</div>
+                </button>
+                
+                <button class="language-btn" data-language="php">
+                    <div class="language-icon"><i class="fab fa-php"></i></div>
+                    <div class="language-name">PHP</div>
+                </button>
+                
+                <button class="language-btn" data-language="cpp">
+                    <div class="language-icon">C++</div>
+                    <div class="language-name">C++</div>
+                </button>
+            </div>
+        </div>
+        
+        <button class="team-btn">
+            Sobre el equipo
+            <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Modal para mostrar información -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-stars" id="modalStars"></div>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">
+                    <i class="fab" id="modalIcon"></i>
+                    <span id="modalLanguageName">Lenguaje</span>
+                </h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- La información se cargará aquí dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>COBAEJ - 5to Semestre &copy; 2025</p>
+    </footer>
+
+    <script>
+        // Crear estrellas para el fondo
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Posición aleatoria
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Retraso de animación aleatorio
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Crear estrellas para el modal
+        function createModalStars() {
+            const modalStarsContainer = document.getElementById('modalStars');
+            modalStarsContainer.innerHTML = ''; // Limpiar estrellas anteriores
+            
+            const starCount = 20;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('modal-star');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 5 + 2;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Posición aleatoria dentro del modal
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Retraso de animación aleatorio
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                modalStarsContainer.appendChild(star);
+            }
+        }
+        
+        // Crear animación de estrellas azules al hacer clic
+        function createClickStars(element) {
+            const starsContainer = document.createElement('div');
+            starsContainer.classList.add('click-stars');
+            
+            const starCount = 15;
+            const rect = element.getBoundingClientRect();
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('click-star');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 10 + 5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // Posición aleatoria dentro del botón
+                const x = Math.random() * rect.width;
+                const y = Math.random() * rect.height;
+                star.style.left = `${x}px`;
+                star.style.top = `${y}px`;
+                
+                // Retraso de animación aleatorio
+                star.style.animationDelay = `${Math.random() * 0.5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+            
+            element.appendChild(starsContainer);
+            
+            // Eliminar las estrellas después de la animación
+            setTimeout(() => {
+                starsContainer.remove();
+            }, 800);
+        }
+        
+        // Información de cada lenguaje
+        const languageInfo = {
+            html: {
+                name: "HTML",
+                icon: "fa-html5",
+                description: "HTML (HyperText Markup Language) es el lenguaje de marcado estándar para crear páginas web. Describe la estructura de una página web mediante etiquetas que definen elementos como encabezados, párrafos, enlaces, imágenes, etc.",
+                usage: "Crear y estructurar el contenido de páginas web. Es el esqueleto básico de cualquier sitio web.",
+                application: "Se usa en todos los navegadores web y se edita con cualquier editor de texto, aunque se recomiendan editores especializados como Visual Studio Code, Sublime Text o Brackets."
+            },
+            css: {
+                name: "CSS",
+                icon: "fa-css3-alt",
+                description: "CSS (Cascading Style Sheets) es un lenguaje de hojas de estilo que describe cómo se deben mostrar los elementos HTML en la pantalla. Controla el diseño, colores, fuentes y efectos visuales.",
+                usage: "Dar estilo y formato a páginas web. Controla el diseño, colores, tamaños, fuentes y posicionamiento de elementos.",
+                application: "Se usa junto con HTML en todos los navegadores web. Se programa en editores como Visual Studio Code, Atom o incluso en herramientas de diseño como Figma."
+            },
+            javascript: {
+                name: "JavaScript",
+                icon: "fa-js-square",
+                description: "JavaScript es un lenguaje de programación interpretado que permite crear contenido dinámico e interactivo en páginas web. Es uno de los tres pilares fundamentales del desarrollo web junto con HTML y CSS.",
+                usage: "Agregar interactividad a las páginas web (botones, animaciones, validaciones de formularios, efectos visuales). También se usa en desarrollo backend con Node.js.",
+                application: "Se ejecuta en navegadores web como Google Chrome, Firefox, Safari y Edge. También se usa en servidores con Node.js y en aplicaciones móviles."
+            },
+            python: {
+                name: "Python",
+                icon: "fa-python",
+                description: "Python es un lenguaje de programación de alto nivel, interpretado y multiparadigma. Es conocido por su sintaxis clara y legible que se asemeja al inglés, lo que lo hace ideal para principiantes.",
+                usage: "Inteligencia artificial, machine learning, ciencia de datos, automatización, desarrollo web, scripting y análisis de datos.",
+                application: "Se programa en entornos como PyCharm, VS Code, Jupyter Notebook, IDLE o incluso en la línea de comandos."
+            },
+            java: {
+                name: "Java",
+                icon: "fa-java",
+                description: "Java es un lenguaje de programación orientado a objetos, robusto y multiplataforma. Su lema 'write once, run anywhere' (escribe una vez, ejecuta en cualquier lugar) refleja su capacidad para ejecutarse en cualquier dispositivo con una máquina virtual Java.",
+                usage: "Crear aplicaciones empresariales, aplicaciones Android, sistemas de backend, aplicaciones de escritorio y videojuegos.",
+                application: "Se usa en entornos de desarrollo como Eclipse, NetBeans, IntelliJ IDEA o Android Studio."
+            },
+            c: {
+                name: "C",
+                icon: "fa-code",
+                description: "C es un lenguaje de programación de propósito general, estructurado y de bajo nivel. Es uno de los lenguajes más influyentes en la historia de la computación y la base de muchos lenguajes modernos.",
+                usage: "Desarrollo de sistemas operativos, software de control, drivers de dispositivos, compiladores, programas embebidos y aplicaciones que requieren alto rendimiento.",
+                application: "Se programa en entornos como Code::Blocks, Dev-C++, Visual Studio Code o directamente con compiladores como GCC."
+            },
+            cpp: {
+                name: "C++",
+                icon: "fa-cogs",
+                description: "C++ es una extensión del lenguaje C que añade características de programación orientada a objetos. Mantiene la eficiencia de C mientras añade abstracciones de más alto nivel.",
+                usage: "Videojuegos, simulaciones, software de alto rendimiento, aplicaciones científicas, sistemas operativos, navegadores web y software embebido.",
+                application: "Se usa en Visual Studio, Code::Blocks, Dev-C++, CLion y otros IDEs especializados."
+            },
+            csharp: {
+                name: "C#",
+                icon: "fa-windows",
+                description: "C# (pronunciado 'C Sharp') es un lenguaje de programación moderno, orientado a objetos y desarrollado por Microsoft. Forma parte de la plataforma .NET y combina conceptos de C++ y Java.",
+                usage: "Desarrollo de videojuegos con Unity, aplicaciones de escritorio con Windows Forms y WPF, desarrollo web con ASP.NET, y aplicaciones empresariales.",
+                application: "Se programa principalmente en Visual Studio, aunque también se puede usar en Rider o VS Code."
+            },
+            swift: {
+                name: "Swift",
+                icon: "fa-swift",
+                description: "Swift es un lenguaje de programación moderno, seguro y rápido desarrollado por Apple para crear aplicaciones para iOS, macOS, watchOS y tvOS. Es el sucesor de Objective-C.",
+                usage: "Crear aplicaciones nativas para el ecosistema de Apple (iPhone, iPad, Mac, Apple Watch, Apple TV).",
+                application: "Se usa exclusivamente en Xcode, el entorno de desarrollo oficial de Apple."
+            },
+            ruby: {
+                name: "Ruby",
+                icon: "fa-gem",
+                description: "Ruby es un lenguaje de programación dinámico y de código abierto, enfocado en la simplicidad y productividad. Su filosofía se centra en hacer feliz al programador con una sintaxis natural de leer y escribir.",
+                usage: "Desarrollo web con el framework Ruby on Rails, scripting, automatización, procesamiento de datos y prototipado rápido.",
+                application: "Se usa en RubyMine, VS Code, Sublime Text o cualquier editor con soporte para Ruby."
+            },
+            php: {
+                name: "PHP",
+                icon: "fa-php",
+                description: "PHP es un lenguaje de scripting del lado del servidor diseñado específicamente para desarrollo web. Es ampliamente utilizado y puede incrustarse en HTML.",
+                usage: "Crear sitios web dinámicos, sistemas de gestión de contenido (como WordPress), aplicaciones web, conectar con bases de datos y generar contenido dinámico.",
+                application: "Se usa con servidores web como Apache o Nginx, y se programa en editores como PHPStorm, VS Code, NetBeans o Sublime Text."
+            }
+        };
+        
+        // Mostrar información del lenguaje
+        function showLanguageInfo(language) {
+            const info = languageInfo[language];
+            const modal = document.getElementById('infoModal');
+            const modalTitle = document.getElementById('modalLanguageName');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Configurar título e ícono
+            modalTitle.textContent = info.name;
+            modalIcon.className = `fab ${info.icon}`;
+            
+            // Configurar contenido
+            modalBody.innerHTML = `
+                <div class="language-info">
+                    <div class="info-item">
+                        <div class="info-title">
+                            <i class="fas fa-info-circle"></i>
+                            Descripción
+                        </div>
+                        <p>${info.description}</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-title">
+                            <i class="fas fa-tasks"></i>
+                            Uso principal
+                        </div>
+                        <p>${info.usage}</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-title">
+                            <i class="fas fa-laptop-code"></i>
+                            Aplicación
+                        </div>
+                        <p>${info.application}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Crear estrellas para el modal
+            createModalStars();
+            
+            // Mostrar modal
+            modal.style.display = 'flex';
+        }
+        
+        // Efecto al hacer clic en los botones
+        document.querySelectorAll('.language-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Efecto visual al hacer clic
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                // Crear animación de estrellas azules
+                createClickStars(this);
+                
+                // Mostrar información del lenguaje
+                const language = this.getAttribute('data-language');
+                setTimeout(() => {
+                    showLanguageInfo(language);
+                }, 300);
+            });
+        });
+        
+        // Cerrar modal
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('infoModal').style.display = 'none';
+        });
+        
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+        
+        // Botón de búsqueda
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            alert('Función de búsqueda de lenguajes de programación');
+        });
+        
+        // Botón del equipo
+        document.querySelector('.team-btn').addEventListener('click', function() {
+            alert('Somos estudiantes del 5to semestre del COBAEJ, aprendiendo sobre programación y desarrollo de software.');
+        });
+        
+        // Inicializar estrellas cuando se carga la página
+        window.addEventListener('load', createStars);
+    </script>
+</body>
+</html>
+```
+
+Características implementadas:
+
+1. Botones circulares azules: Todos los botones de lenguajes tienen forma circular con gradiente azul fuerte.
+2. Fondo negro animado: El fondo tiene una animación sutil de "respiración" que cambia ligeramente entre negro y azul oscuro.
+3. Información detallada: Cada botón abre un modal con información completa sobre el lenguaje de programación, incluyendo:
+   · Descripción general
+   · Usos principales
+   · Aplicaciones y entornos de desarrollo
+4. Efectos visuales:
+   · Estrellas animadas en el fondo
+   · Efectos de estrellas azules al hacer clic en los botones
+   · Animaciones suaves al interactuar con los elementos
+5. Diseño responsivo: La página se adapta a diferentes tamaños de pantalla.
+
+La página está lista para usar, simplemente copia y pega el código en un archivo HTML y ábrelo en tu navegador.
